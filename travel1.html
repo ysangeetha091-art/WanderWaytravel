@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TravelVista - Travel & Tourism Management</title>
+
+<style>
+
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fa;
+    color:#222;
+}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+}
+
+section{
+    padding:60px 0;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+header{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.12);
+}
+
+.navbar{
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#1264e8;
+}
+
+.logo small{
+    display:block;
+    font-size:10px;
+    color:#777;
+    font-weight:normal;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:22px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#222;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.nav-links a:hover{
+    color:#1264e8;
+}
+
+.menu-button{
+    display:none;
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    min-height:470px;
+
+    background-image:
+    linear-gradient(
+        rgb(0,35,80,0.60),
+        rgb(0,35,80,0.60)
+    ),
+    url("https://miro.medium.com/1*nquHnXQx2FI5ncNZKtSFjw.jpeg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+
+    color:white;
+}
+
+.hero-content{
+    max-width:680px;
+}
+
+.hero-content .tagline{
+    font-size:15px;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.hero-content h1{
+    font-size:58px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.hero-button{
+    padding:14px 25px;
+    border:none;
+    border-radius:7px;
+    background:#1264e8;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.hero-button:hover{
+    background:#084fae;
+}
+
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title{
+    margin-bottom:30px;
+}
+
+.section-title h2{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.section-title p{
+    color:#666;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search-box{
+    width:100%;
+    max-width:550px;
+    padding:13px 15px;
+    border:1px solid #ccc;
+    border-radius:7px;
+    outline:none;
+    margin-bottom:30px;
+    font-size:15px;
+}
+
+.search-box:focus{
+    border-color:#1264e8;
+}
+
+
+/* =====================================================
+   COUNTRY CARDS
+===================================================== */
+
+.country-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap:18px;
+}
+
+.country-card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:
+    0 3px 12px rgba(0,0,0,0.10);
+
+    transition:0.3s;
+}
+
+.country-card:hover{
+    transform:translateY(-6px);
+}
+
+.country-card img{
+    width:100%;
+    height:165px;
+    object-fit:cover;
+}
+
+.country-info{
+    padding:16px;
+}
+
+.country-info h3{
+    margin-bottom:7px;
+}
+
+.country-info p{
+    color:#666;
+    font-size:14px;
+    margin-bottom:13px;
+}
+
+.view-button{
+    width:100%;
+    padding:10px;
+    background:#1264e8;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.view-button:hover{
+    background:#084fae;
+}
+
+
+/* =====================================================
+   PACKAGES
+===================================================== */
+
+.package-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap:18px;
+}
+
+.package-card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,0.10);
+}
+
+.package-card img{
+    width:100%;
+    height:165px;
+    object-fit:cover;
+}
+
+.package-content{
+    padding:16px;
+}
+
+.package-content h3{
+    margin:8px 0;
+}
+
+.country-name{
+    color:#555;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.duration{
+    display:inline-block;
+    background:#edf2f7;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.package-description{
+    color:#666;
+    font-size:13px;
+    line-height:1.5;
+    min-height:60px;
+}
+
+.price{
+    color:#16833b;
+    font-size:21px;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.book-button{
+    width:100%;
+    padding:11px;
+    background:#1264e8;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.book-button:hover{
+    background:#084fae;
+}
+
+
+/* =====================================================
+   BOOKING
+===================================================== */
+
+.booking-section{
+    background:white;
+}
+
+.booking-layout{
+    display:grid;
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:25px;
+}
+
+.booking-box{
+    background:#f6f8fb;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:25px;
+}
+
+.booking-box h3{
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:17px;
+}
+
+.form-group label{
+    display:block;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+    background:white;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#1264e8;
+}
+
+.total-box{
+    text-align:center;
+    background:#eaf7ed;
+    border:1px solid #b8dfc0;
+    padding:16px;
+    border-radius:8px;
+    margin:18px 0;
+}
+
+.total-box p{
+    color:#555;
+}
+
+.total-box h2{
+    color:#16833b;
+    margin-top:5px;
+}
+
+.confirm-button{
+    width:100%;
+    padding:13px;
+    background:#16833b;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:15px;
+}
+
+.confirm-button:hover{
+    background:#116d30;
+}
+
+
+/* =====================================================
+   BOOKING CONFIRMATION
+===================================================== */
+
+.confirmation{
+    display:none;
+
+    background:#eaf8ed;
+    border:1px solid #9ed0a8;
+
+    padding:20px;
+
+    border-radius:8px;
+
+    margin-bottom:25px;
+}
+
+.confirmation h3{
+    color:#16833b;
+    margin-bottom:10px;
+}
+
+.confirmation p{
+    color:#333;
+    line-height:1.6;
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+
+    padding:12px 0;
+
+    border-bottom:1px solid #ddd;
+}
+
+.summary-row:last-child{
+    border-bottom:none;
+}
+
+.summary-label{
+    color:#666;
+}
+
+.summary-value{
+    font-weight:bold;
+    text-align:right;
+}
+
+
+/* =====================================================
+   MY BOOKINGS
+===================================================== */
+
+.booking-item{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:15px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,0.10);
+}
+
+.booking-item h3{
+    color:#1264e8;
+    margin-bottom:12px;
+}
+
+.booking-item p{
+    margin:7px 0;
+    font-size:14px;
+}
+
+.confirmed{
+    display:inline-block;
+    margin-top:8px;
+    background:#eaf7ed;
+    color:#16833b;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.no-bookings{
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    color:#666;
+}
+
+
+/* =====================================================
+   WHY CHOOSE US
+===================================================== */
+
+.features{
+    display:grid;
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+}
+
+.feature{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:10px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,0.08);
+}
+
+.feature-icon{
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.feature h3{
+    margin-bottom:7px;
+}
+
+.feature p{
+    color:#666;
+    font-size:14px;
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+.feedback-box{
+    max-width:650px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,0.08);
+}
+
+.feedback-box label{
+    display:block;
+    font-weight:bold;
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.feedback-box input,
+.feedback-box textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    margin-bottom:17px;
+    outline:none;
+}
+
+.feedback-box textarea{
+    resize:vertical;
+}
+
+.feedback-button{
+    padding:12px 24px;
+    background:#1264e8;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+    background:#06254a;
+    color:white;
+    padding:45px 0 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:
+    2fr 1fr 1fr 1fr;
+
+    gap:30px;
+}
+
+footer h2,
+footer h3{
+    margin-bottom:12px;
+}
+
+footer p,
+footer li{
+    color:#d4dfeb;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+.footer-bottom{
+    border-top:1px solid #48617b;
+    margin-top:30px;
+    padding-top:18px;
+    text-align:center;
+}
+
+
+/* =====================================================
+   POPUP MESSAGE
+===================================================== */
+
+.message{
+    display:none;
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    background:#16833b;
+    color:white;
+
+    padding:15px 20px;
+
+    border-radius:7px;
+
+    z-index:5000;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,0.2);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1050px){
+
+    .country-grid,
+    .package-grid{
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+    .features{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+}
+
+
+@media(max-width:750px){
+
+    .menu-button{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+
+        position:absolute;
+
+        top:70px;
+        left:0;
+
+        width:100%;
+
+        background:white;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        padding:20px;
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .hero{
+        min-height:400px;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .country-grid,
+    .package-grid,
+    .booking-layout,
+    .features,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION BAR
+===================================================== -->
+
+<header>
+
+<div class="container navbar">
+
+<div class="logo">
+
+✈️ WanderWay
+
+<small>
+Travel & Tourism Management
+</small>
+
+</div>
+
+
+<button
+class="menu-button"
+onclick="toggleMenu()">
+
+☰
+
+</button>
+
+
+<ul
+class="nav-links"
+id="navLinks">
+
+<li>
+<a href="#home">
+Home
+</a>
+</li>
+
+<li>
+<a href="#destinations">
+Destinations
+</a>
+</li>
+
+<li>
+<a href="#packages">
+Packages
+</a>
+</li>
+
+<li>
+<a href="#booking">
+Booking
+</a>
+</li>
+
+<li>
+<a href="#myBookings">
+My Bookings
+</a>
+</li>
+
+<li>
+<a href="#feedback">
+Feedback
+</a>
+</li>
+
+</ul>
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section
+class="hero"
+id="home">
+
+<div class="container">
+
+<div class="hero-content">
+
+<div class="tagline">
+🌍 DISCOVER • EXPLORE • EXPERIENCE
+</div>
+
+<h1>
+Beyond Places, Into Experiences
+</h1>
+
+<p>
+Discover beautiful destinations,
+choose your favourite package,
+and plan an unforgettable 5-day journey.
+</p>
+
+<button
+class="hero-button"
+onclick="goToDestinations()">
+
+Explore Destinations
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     DESTINATIONS
+===================================================== -->
+
+<section
+id="destinations">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+🌍 Popular Destinations
+</h2>
+
+<p>
+Choose your dream destination
+</p>
+
+</div>
+
+
+<input
+type="text"
+id="searchBox"
+class="search-box"
+placeholder="🔍 Search country..."
+onkeyup="searchCountries()"
+>
+
+
+<div
+class="country-grid"
+id="countryGrid">
+
+
+<!-- ================= KOREA ================= -->
+
+<div
+class="country-card"
+data-country="korea south korea seoul">
+
+<img
+src="https://media.istockphoto.com/id/521707831/photo/seoul-south-korea-skyline.jpg?s=612x612&w=0&k=20&c=Zlxokjq-Yf_lkGDDReM4SlOXvCebTpFBxZ6b2-MknW8="
+alt="South Korea"
+>
+
+<div class="country-info">
+
+<h3>
+🇰🇷 South Korea
+</h3>
+
+<p>
+Seoul • K-Pop • Culture
+</p>
+
+<button
+class="view-button"
+onclick="selectPackage('Korea Explorer')">
+
+View Package
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= CHINA ================= -->
+
+<div
+class="country-card"
+data-country="china beijing">
+
+<img
+src="https://t3.ftcdn.net/jpg/01/00/40/82/360_F_100408242_ODbvc2HHZOC5YtSIdJrXlWxLKapI2iEG.jpg"
+alt="China"
+>
+
+<div class="country-info">
+
+<h3>
+🇨🇳 China
+</h3>
+
+<p>
+Beijing • Great Wall • Culture
+</p>
+
+<button
+class="view-button"
+onclick="selectPackage('China Heritage Tour')">
+
+View Package
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= SWITZERLAND ================= -->
+
+<div
+class="country-card"
+data-country="switzerland zurich alps">
+
+<img
+src="https://media.istockphoto.com/id/1855074892/photo/lauterbrunnen-switzerland-during-autumn.jpg?s=612x612&w=0&k=20&c=d27-9xXCuR7YApjXqMoDxsaMI309o55bjHkxCVnF4o4="
+alt="Switzerland"
+>
+
+<div class="country-info">
+
+<h3>
+🇨🇭 Switzerland
+</h3>
+
+<p>
+Alps • Zurich • Lakes
+</p>
+
+<button
+class="view-button"
+onclick="selectPackage('Swiss Scenic Escape')">
+
+View Package
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= JAPAN ================= -->
+
+<div
+class="country-card"
+data-country="japan tokyo">
+
+<img
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShk5vLtGYv65N0eosz0qNdUThT2dWbYD6ze6hkJBVhai2I9yU5nfy4-B84&s=10"
+alt="Japan"
+>
+
+<div class="country-info">
+
+<h3>
+🇯🇵 Japan
+</h3>
+
+<p>
+Tokyo • Temples • Technology
+</p>
+
+<button
+class="view-button"
+onclick="selectPackage('Japan Discovery')">
+
+View Package
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= THAILAND ================= -->
+
+<div
+class="country-card"
+data-country="thailand bangkok">
+
+<img
+src="https://media.istockphoto.com/id/2149112736/photo/wat-arun-temple-at-sunset-bangkok-in-thailand.jpg?s=612x612&w=0&k=20&c=1JqYAueTVDWfnj8iwCRlS_VIp-3YBeDp6Wp-Pq19qVk="
+alt="Thailand"
+>
+
+<div class="country-info">
+
+<h3>
+🇹🇭 Thailand
+</h3>
+
+<p>
+Bangkok • Temples • Food
+</p>
+
+<button
+class="view-button"
+onclick="selectPackage('Thailand Adventure')">
+
+View Package
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PACKAGES
+===================================================== -->
+
+<section
+id="packages">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+✈️ 5-Day Travel Packages
+</h2>
+
+<p>
+Choose a package for your destination
+</p>
+
+</div>
+
+
+<div class="package-grid">
+
+
+<!-- ================= KOREA ================= -->
+
+<div class="package-card">
+
+<img
+src="https://media.istockphoto.com/id/521707831/photo/seoul-south-korea-skyline.jpg?s=612x612&w=0&k=20&c=Zlxokjq-Yf_lkGDDReM4SlOXvCebTpFBxZ6b2-MknW8="
+alt="Korea"
+>
+
+<div class="package-content">
+
+<span class="duration">
+5 Days / 4 Nights
+</span>
+
+<h3>
+Korea Explorer
+</h3>
+
+<p class="country-name">
+🇰🇷 South Korea
+</p>
+
+<p class="package-description">
+Explore Seoul, Korean palaces,
+shopping areas and beautiful
+cultural attractions.
+</p>
+
+<p class="price">
+₹75,000
+</p>
+
+<button
+class="book-button"
+onclick="selectPackage('Korea Explorer')">
+
+Book Now
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= CHINA ================= -->
+
+<div class="package-card">
+
+<img
+src="https://t3.ftcdn.net/jpg/01/00/40/82/360_F_100408242_ODbvc2HHZOC5YtSIdJrXlWxLKapI2iEG.jpg"
+alt="China"
+>
+
+<div class="package-content">
+
+<span class="duration">
+5 Days / 4 Nights
+</span>
+
+<h3>
+China Heritage Tour
+</h3>
+
+<p class="country-name">
+🇨🇳 China
+</p>
+
+<p class="package-description">
+Visit Beijing, the Great Wall,
+Forbidden City and important
+cultural attractions.
+</p>
+
+<p class="price">
+₹68,000
+</p>
+
+<button
+class="book-button"
+onclick="selectPackage('China Heritage Tour')">
+
+Book Now
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= SWITZERLAND ================= -->
+
+<div class="package-card">
+
+<img
+src="https://media.istockphoto.com/id/1855074892/photo/lauterbrunnen-switzerland-during-autumn.jpg?s=612x612&w=0&k=20&c=d27-9xXCuR7YApjXqMoDxsaMI309o55bjHkxCVnF4o4="
+alt="Switzerland"
+>
+
+<div class="package-content">
+
+<span class="duration">
+5 Days / 4 Nights
+</span>
+
+<h3>
+Swiss Scenic Escape
+</h3>
+
+<p class="country-name">
+🇨🇭 Switzerland
+</p>
+
+<p class="package-description">
+Enjoy the beautiful Alps,
+lakes, mountains and
+Swiss cities.
+</p>
+
+<p class="price">
+₹95,000
+</p>
+
+<button
+class="book-button"
+onclick="selectPackage('Swiss Scenic Escape')">
+
+Book Now
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= JAPAN ================= -->
+
+<div class="package-card">
+
+<img
+src="https://media.istockphoto.com/id/876560704/photo/fuji-japan-in-spring.jpg?s=612x612&w=0&k=20&c=j1VZlzfNcsjQ4q4yHXJEohSrBZJf6nUhh2_smM4eioQ="
+alt="Japan"
+>
+
+<div class="package-content">
+
+<span class="duration">
+5 Days / 4 Nights
+</span>
+
+<h3>
+Japan Discovery
+</h3>
+
+<p class="country-name">
+🇯🇵 Japan
+</p>
+
+<p class="package-description">
+Explore Tokyo, temples,
+technology and Japanese
+culture.
+</p>
+
+<p class="price">
+₹85,000
+</p>
+
+<button
+class="book-button"
+onclick="selectPackage('Japan Discovery')">
+
+Book Now
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= THAILAND ================= -->
+
+<div class="package-card">
+
+<img
+src="https://media.istockphoto.com/id/2149112736/photo/wat-arun-temple-at-sunset-bangkok-in-thailand.jpg?s=612x612&w=0&k=20&c=1JqYAueTVDWfnj8iwCRlS_VIp-3YBeDp6Wp-Pq19qVk="
+alt="Thailand"
+>
+
+<div class="package-content">
+
+<span class="duration">
+5 Days / 4 Nights
+</span>
+
+<h3>
+Thailand Adventure
+</h3>
+
+<p class="country-name">
+🇹🇭 Thailand
+</p>
+
+<p class="package-description">
+Explore Bangkok, temples,
+markets and Thai culture.
+</p>
+
+<p class="price">
+₹55,000
+</p>
+
+<button
+class="book-button"
+onclick="selectPackage('Thailand Adventure')">
+
+Book Now
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     BOOKING
+===================================================== -->
+
+<section
+class="booking-section"
+id="booking">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+🧳 Book Your Trip
+</h2>
+
+<p>
+Fill in your details to confirm your journey
+</p>
+
+</div>
+
+
+<!-- CONFIRMATION -->
+
+<div
+class="confirmation"
+id="confirmation">
+
+<h3>
+✅ Booking Confirmed Successfully!
+</h3>
+
+<p id="confirmationText"></p>
+
+</div>
+
+
+<div class="booking-layout">
+
+
+<!-- ================= FORM ================= -->
+
+<div class="booking-box">
+
+<h3>
+Enter Your Details
+</h3>
+
+
+<form
+id="bookingForm">
+
+
+<div class="form-group">
+
+<label>
+Full Name
+</label>
+
+<input
+type="text"
+id="customerName"
+placeholder="Enter your full name"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Email Address
+</label>
+
+<input
+type="email"
+id="customerEmail"
+placeholder="Enter your email"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Select Package
+</label>
+
+<select
+id="packageSelect"
+required
+onchange="calculateTotal()">
+
+<option value="">
+-- Select Package --
+</option>
+
+<option value="Korea Explorer|75000">
+🇰🇷 Korea Explorer - ₹75,000
+</option>
+
+<option value="China Heritage Tour|68000">
+🇨🇳 China Heritage Tour - ₹68,000
+</option>
+
+<option value="Swiss Scenic Escape|95000">
+🇨🇭 Swiss Scenic Escape - ₹95,000
+</option>
+
+<option value="Japan Discovery|85000">
+🇯🇵 Japan Discovery - ₹85,000
+</option>
+
+<option value="Thailand Adventure|55000">
+🇹🇭 Thailand Adventure - ₹55,000
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Travel Date
+</label>
+
+<input
+type="date"
+id="travelDate"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Number of Persons
+</label>
+
+<input
+type="number"
+id="numberOfPersons"
+value="1"
+min="1"
+max="20"
+required
+oninput="calculateTotal()"
+>
+
+</div>
+
+
+<div class="total-box">
+
+<p>
+Total Estimated Amount
+</p>
+
+<h2 id="totalAmount">
+₹0
+</h2>
+
+</div>
+
+
+<button
+type="submit"
+class="confirm-button">
+
+Confirm Booking
+
+</button>
+
+
+</form>
+
+</div>
+
+
+<!-- ================= SUMMARY ================= -->
+
+<div class="booking-box">
+
+<h3>
+📋 Booking Summary
+</h3>
+
+<div class="summary-row">
+
+<span class="summary-label">
+Package
+</span>
+
+<span
+class="summary-value"
+id="summaryPackage">
+
+-
+
+</span>
+
+</div>
+
+
+<div class="summary-row">
+
+<span class="summary-label">
+Travel Date
+</span>
+
+<span
+class="summary-value"
+id="summaryDate">
+
+-
+
+</span>
+
+</div>
+
+
+<div class="summary-row">
+
+<span class="summary-label">
+Persons
+</span>
+
+<span
+class="summary-value"
+id="summaryPersons">
+
+-
+
+</span>
+
+</div>
+
+
+<div class="summary-row">
+
+<span class="summary-label">
+Total
+</span>
+
+<span
+class="summary-value"
+id="summaryTotal"
+style="color:#16833b;">
+
+₹0
+
+</span>
+
+</div>
+
+
+<br>
+
+
+<p
+style="
+color:#666;
+font-size:13px;
+line-height:1.5;
+">
+
+* The package prices are estimated
+prices used for this academic project.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     MY BOOKINGS
+===================================================== -->
+
+<section
+id="myBookings">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+📋 My Bookings
+</h2>
+
+<p>
+View your confirmed travel bookings
+</p>
+
+</div>
+
+
+<div id="bookingList">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     WHY CHOOSE US
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+✨ Why Choose TravelVista?
+</h2>
+
+<p>
+Simple, convenient and user-friendly travel planning
+</p>
+
+</div>
+
+
+<div class="features">
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🌍
+</div>
+
+<h3>
+Multiple Destinations
+</h3>
+
+<p>
+Explore five beautiful countries
+from one website.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+💰
+</div>
+
+<h3>
+Affordable Packages
+</h3>
+
+<p>
+Compare estimated packages
+and choose your destination.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+📅
+</div>
+
+<h3>
+Easy Booking
+</h3>
+
+<p>
+Book your selected package
+using a simple form.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🛡️
+</div>
+
+<h3>
+User Friendly
+</h3>
+
+<p>
+Simple interface designed
+for easy navigation.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FEEDBACK
+===================================================== -->
+
+<section
+id="feedback">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+💬 Feedback
+</h2>
+
+<p>
+Share your experience with us
+</p>
+
+</div>
+
+
+<div class="feedback-box">
+
+<form
+id="feedbackForm">
+
+
+<label>
+Name
+</label>
+
+<input
+type="text"
+id="feedbackName"
+placeholder="Enter your name"
+required
+>
+
+
+<label>
+Email
+</label>
+
+<input
+type="email"
+id="feedbackEmail"
+placeholder="Enter your email"
+required
+>
+
+
+<label>
+Feedback
+</label>
+
+<textarea
+id="feedbackText"
+rows="5"
+placeholder="Write your feedback here..."
+required>
+</textarea>
+
+
+<button
+type="submit"
+class="feedback-button">
+
+Submit Feedback
+
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+
+<div>
+
+<h2>
+✈️ TravelVista
+</h2>
+
+<p>
+Travel & Tourism Management
+</p>
+
+<p>
+Your journey begins here!
+</p>
+
+</div>
+
+
+<div>
+
+<h3>
+Destinations
+</h3>
+
+<ul>
+
+<li>🇰🇷 South Korea</li>
+
+<li>🇨🇳 China</li>
+
+<li>🇨🇭 Switzerland</li>
+
+<li>🇯🇵 Japan</li>
+
+<li>🇹🇭 Thailand</li>
+
+</ul>
+
+</div>
+
+
+<div>
+
+<h3>
+Quick Links
+</h3>
+
+<ul>
+
+<li>Home</li>
+
+<li>Destinations</li>
+
+<li>Packages</li>
+
+<li>Booking</li>
+
+<li>My Bookings</li>
+
+</ul>
+
+</div>
+
+
+<div>
+
+<h3>
+Contact Us
+</h3>
+
+<p>
+📞 +91 9876543210
+</p>
+
+<p>
+✉️ info@travelvista.com
+</p>
+
+<p>
+📍 India
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>
+© 2026 TravelVista | BCA Project
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- =====================================================
+     POPUP MESSAGE
+===================================================== -->
+
+<div
+class="message"
+id="message">
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+function toggleMenu(){
+
+    const nav =
+        document.getElementById("navLinks");
+
+    nav.classList.toggle("show");
+
+}
+
+
+/* =====================================================
+   GO TO DESTINATIONS
+===================================================== */
+
+function goToDestinations(){
+
+    document
+    .getElementById("destinations")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   SELECT PACKAGE
+===================================================== */
+
+function selectPackage(packageName){
+
+    const select =
+        document.getElementById("packageSelect");
+
+
+    let found = false;
+
+
+    for(
+        let i = 0;
+        i < select.options.length;
+        i++
+    ){
+
+        const option =
+            select.options[i];
+
+
+        if(
+            option.value
+            .startsWith(packageName + "|")
+        ){
+
+            select.selectedIndex = i;
+
+            found = true;
+
+            break;
+        }
+
+    }
+
+
+    if(!found){
+
+        showMessage(
+            "Package not found."
+        );
+
+        return;
+
+    }
+
+
+    calculateTotal();
+
+
+    document
+    .getElementById("booking")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   CALCULATE TOTAL
+===================================================== */
+
+function calculateTotal(){
+
+    const packageValue =
+        document
+        .getElementById("packageSelect")
+        .value;
+
+
+    const persons =
+        Number(
+            document
+            .getElementById("numberOfPersons")
+            .value
+        ) || 1;
+
+
+    if(packageValue === ""){
+
+        document
+        .getElementById("totalAmount")
+        .innerText = "₹0";
+
+
+        document
+        .getElementById("summaryPackage")
+        .innerText = "-";
+
+
+        document
+        .getElementById("summaryPersons")
+        .innerText = "-";
+
+
+        document
+        .getElementById("summaryTotal")
+        .innerText = "₹0";
+
+
+        return;
+
+    }
+
+
+    const data =
+        packageValue.split("|");
+
+
+    const packageName =
+        data[0];
+
+
+    const price =
+        Number(data[1]);
+
+
+    const total =
+        price * persons;
+
+
+    document
+    .getElementById("totalAmount")
+    .innerText =
+        "₹" +
+        total.toLocaleString("en-IN");
+
+
+    document
+    .getElementById("summaryPackage")
+    .innerText =
+        packageName;
+
+
+    document
+    .getElementById("summaryPersons")
+    .innerText =
+        persons;
+
+
+    document
+    .getElementById("summaryTotal")
+    .innerText =
+        "₹" +
+        total.toLocaleString("en-IN");
+
+}
+
+
+/* =====================================================
+   BOOKING FORM
+===================================================== */
+
+document
+.getElementById("bookingForm")
+.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        const name =
+            document
+            .getElementById("customerName")
+            .value
+            .trim();
+
+
+        const email =
+            document
+            .getElementById("customerEmail")
+            .value
+            .trim();
+
+
+        const packageValue =
+            document
+            .getElementById("packageSelect")
+            .value;
+
+
+        const date =
+            document
+            .getElementById("travelDate")
+            .value;
+
+
+        const persons =
+            Number(
+                document
+                .getElementById("numberOfPersons")
+                .value
+            );
+
+
+        if(packageValue === ""){
+
+            showMessage(
+                "Please select a package."
+            );
+
+            return;
+
+        }
+
+
+        const data =
+            packageValue.split("|");
+
+
+        const packageName =
+            data[0];
+
+
+        const price =
+            Number(data[1]);
+
+
+        const total =
+            price * persons;
+
+
+        /* CREATE BOOKING OBJECT */
+
+        const booking = {
+
+            bookingId:
+                "TV" +
+                Date.now(),
+
+            name:name,
+
+            email:email,
+
+            package:packageName,
+
+            date:date,
+
+            persons:persons,
+
+            total:total
+
+        };
+
+
+        /* GET OLD BOOKINGS */
+
+        let bookings =
+            JSON.parse(
+                localStorage
+                .getItem("travelVistaBookings")
+            ) || [];
+
+
+        /* ADD NEW BOOKING */
+
+        bookings.push(booking);
+
+
+        /* SAVE BOOKINGS */
+
+        localStorage.setItem(
+            "travelVistaBookings",
+            JSON.stringify(bookings)
+        );
+
+
+        /* SHOW CONFIRMATION */
+
+        const confirmation =
+            document
+            .getElementById("confirmation");
+
+
+        confirmation.style.display =
+            "block";
+
+
+        document
+        .getElementById("confirmationText")
+        .innerText =
+
+            "Thank you " +
+            name +
+            "! Your " +
+            packageName +
+            " booking has been confirmed for " +
+            persons +
+            " person(s). Your total estimated amount is ₹" +
+            total.toLocaleString("en-IN") +
+            ".";
+
+
+        /* UPDATE SUMMARY */
+
+        document
+        .getElementById("summaryDate")
+        .innerText =
+            date;
+
+
+        /* UPDATE MY BOOKINGS */
+
+        displayBookings();
+
+
+        /* SHOW MESSAGE */
+
+        showMessage(
+            "✅ Booking confirmed successfully!"
+        );
+
+
+        /* SCROLL TO MY BOOKINGS */
+
+        setTimeout(
+            function(){
+
+                document
+                .getElementById("myBookings")
+                .scrollIntoView({
+                    behavior:"smooth"
+                });
+
+            },
+            500
+        );
+
+    }
+);
+
+
+/* =====================================================
+   DISPLAY BOOKINGS
+===================================================== */
+
+function displayBookings(){
+
+    const list =
+        document
+        .getElementById("bookingList");
+
+
+    const bookings =
+        JSON.parse(
+            localStorage
+            .getItem("travelVistaBookings")
+        ) || [];
+
+
+    if(bookings.length === 0){
+
+        list.innerHTML =
+
+            '<div class="no-bookings">' +
+
+            'No bookings yet. ' +
+            'Book your first trip above!' +
+
+            '</div>';
+
+        return;
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    bookings
+    .slice()
+    .reverse()
+    .forEach(
+        function(booking){
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "booking-item";
+
+
+            item.innerHTML =
+
+                "<h3>✈️ " +
+                booking.package +
+                "</h3>" +
+
+                "<p><strong>Booking ID:</strong> " +
+                booking.bookingId +
+                "</p>" +
+
+                "<p><strong>Name:</strong> " +
+                booking.name +
+                "</p>" +
+
+                "<p><strong>Email:</strong> " +
+                booking.email +
+                "</p>" +
+
+                "<p><strong>Travel Date:</strong> " +
+                booking.date +
+                "</p>" +
+
+                "<p><strong>Number of Persons:</strong> " +
+                booking.persons +
+                "</p>" +
+
+                "<p><strong>Total Amount:</strong> ₹" +
+                booking.total.toLocaleString("en-IN") +
+                "</p>" +
+
+                '<span class="confirmed">' +
+                "✓ Booking Confirmed" +
+                "</span>";
+
+
+            list.appendChild(item);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH COUNTRIES
+===================================================== */
+
+function searchCountries(){
+
+    const search =
+        document
+        .getElementById("searchBox")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const cards =
+        document
+        .querySelectorAll(".country-card");
+
+
+    cards.forEach(
+        function(card){
+
+            const country =
+                card
+                .getAttribute("data-country")
+                .toLowerCase();
+
+
+            if(
+                country.includes(search)
+            ){
+
+                card.style.display =
+                    "block";
+
+            }
+
+            else{
+
+                card.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+document
+.getElementById("feedbackForm")
+.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        const name =
+            document
+            .getElementById("feedbackName")
+            .value
+            .trim();
+
+
+        showMessage(
+            "💬 Thank you " +
+            name +
+            "! Your feedback has been submitted."
+        );
+
+
+        event.target.reset();
+
+    }
+);
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(text){
+
+    const message =
+        document
+        .getElementById("message");
+
+
+    message.innerText =
+        text;
+
+
+    message.style.display =
+        "block";
+
+
+    setTimeout(
+        function(){
+
+            message.style.display =
+                "none";
+
+        },
+        3500
+    );
+
+}
+
+
+/* =====================================================
+   SET MINIMUM TRAVEL DATE
+===================================================== */
+
+const today =
+    new Date()
+    .toISOString()
+    .split("T")[0];
+
+
+document
+.getElementById("travelDate")
+.setAttribute(
+    "min",
+    today
+);
+
+
+/* =====================================================
+   LOAD SAVED BOOKINGS
+===================================================== */
+
+displayBookings();
+
+</script>
+
+</body>
+
+</html>
